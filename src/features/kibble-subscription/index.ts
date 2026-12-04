@@ -9,7 +9,7 @@ export interface KibbleSubscriptionRequest {
 
 export class KibbleSubscriptionService {
   private readonly log = new Logger('kibble-subscription');
-  private readonly maxRetries = 2;
+  private readonly maxRetries = 5;
 
   async handle(req: KibbleSubscriptionRequest): Promise<boolean> {
     if (!req.sku || req.quantity <= 0) {
